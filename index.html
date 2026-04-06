@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Henos Energy ERP</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div id="login-screen">
+  <!-- Phase 1: Logo splash (Twitter-style) -->
+  <div id="login-splash">
+    <div id="splash-ripple"></div>
+    <img id="splash-logo"
+      src="https://i0.wp.com/henosenergy.com/wp/wp-content/uploads/2023/10/Henos-Logo-White1.png?fit=1000%2C416&ssl=1"
+      alt="Henos Energy"
+      onerror="this.src='';this.style.display='none';document.getElementById('splash-text').style.display='block'"/>
+    <div id="splash-text" style="display:none;font-size:28px;font-weight:700;color:#fff;letter-spacing:-1px">HENOS ENERGY</div>
+  </div>
+
+  <!-- Phase 2: Background with particles -->
+  <div id="login-bg">
+    <img id="login-bg-img"
+      src="https://i0.wp.com/henosenergy.com/wp/wp-content/uploads/2023/10/Henos-Logo-White1.png?fit=1000%2C416&ssl=1"
+      alt="" aria-hidden="true"/>
+    <div id="login-bg-overlay"></div>
+  </div>
+  <div id="login-particles"></div>
+
+  <!-- Phase 3: Login form -->
+  <div id="login-form-wrap">
+    <div class="login-card">
+      <img class="login-logo"
+        src="https://i0.wp.com/henosenergy.com/wp/wp-content/uploads/2023/10/Henos-Logo-White1.png?fit=1000%2C416&ssl=1"
+        alt="Henos Energy"
+        onerror="this.style.display='none'"/>
+      <div class="login-title">Welcome Back</div>
+      <div class="login-sub">Henos Energy ERP System</div>
+      <hr class="login-divider"/>
+      <div class="login-error" id="login-error">Invalid ID or Password. Please try again.</div>
+      <div class="login-field">
+        <label>Employee ID</label>
+        <input class="login-input" id="login-id" type="text"
+          placeholder="enter employee id"
+          autocomplete="username"
+          onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()"/>
+        <div class="login-input-bar"></div>
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input class="login-input" id="login-pass" type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          onkeydown="if(event.key==='Enter')doLogin()"/>
+        <div class="login-input-bar"></div>
+      </div>
+      <button class="login-btn" onclick="doLogin()">Sign In to ERP</button>
+      <div class="login-footer">Henos Energy Company Ltd. &nbsp;·&nbsp; Ghana</div>
+    </div>
+  </div>
+</div>
+
+<div id="shell" style="display:none">
+  <div id="topbar">
+    <button class="hbg" onclick="tsb()">☰</button>
+    <img class="tlo" src="https://i0.wp.com/henosenergy.com/wp/wp-content/uploads/2023/10/Henos-Logo-White1.png?fit=1000%2C416&ssl=1" onerror="this.style.display='none'" alt="Henos"/>
+    <div style="flex:1"></div>
+    <span id="tac" class="tac" style="display:none"></span>
+  </div>
+  <div id="sbov" onclick="tsb()"></div>
+  <div id="sb">
+    <div class="sbl">
+      <button id="sbcl" onclick="tsb()">×</button>
+      <img src="https://i0.wp.com/henosenergy.com/wp/wp-content/uploads/2023/10/Henos-Logo-White1.png?fit=1000%2C416&ssl=1" onerror="this.style.display='none'" alt="Henos Energy"/>
+      <div class="sberp">ERP System</div>
+    </div>
+    <nav id="sbnav"></nav>
+    <div class="sbft">
+      <div>v7.0 · 2025</div>
+      <div style="margin-top:2px;color:#333">Henos Energy Ltd.</div>
+      <button onclick="document.getElementById('logout-mov').classList.add('on')" style="margin-top:10px;width:100%;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:8px;border:1px solid #333;background:transparent;color:#888;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent">
+        <span>🚪</span><span>Log Out</span>
+      </button>
+    </div>
+  </div>
+  <main id="main">
+    <div id="pg-dashboard" class="page on"></div>
+    <div id="pg-commercial" class="page"></div>
+    <div id="pg-accounts" class="page"></div>
+    <div id="pg-operations" class="page"></div>
+    <div id="pg-marketing" class="page"></div>
+    <div id="pg-esg" class="page"></div>
+    <div id="pg-settings" class="page"></div>
+    <div id="pg-stations" class="page"></div>
+    <div id="pg-eazigas" class="page"></div>
+  </main>
+  <div id="btmnav"></div>
+</div>
+
+<!-- Dark Mode Toggle -->
+<button id="dm-toggle" onclick="toggleDarkMode()" title="Toggle dark/light mode">🌙</button>
+
+<!-- Mobile More Drawer -->
+<div id="mob-more-ov" onclick="toggleMobileMore()"></div>
+<div id="mob-more"></div>
+
+<!-- Logout Modal -->
+<div class="mov" id="logout-mov" style="z-index:70">
+  <div class="mdl" style="width:min(360px,92vw)">
+    <div style="padding:24px">
+      <div style="font-weight:700;font-size:15px;margin-bottom:8px">Log Out</div>
+      <div style="font-size:13px;color:var(--m);margin-bottom:20px">Are you sure you want to log out? Any unsaved data will be lost.</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btng btnmd" onclick="document.getElementById('logout-mov').classList.remove('on')">Cancel</button>
+        <button class="btn btnd btnmd" onclick="doLogout()">Log Out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dov" id="dov" onclick="cdrw()"></div>
+<div class="mov" id="mov" onclick="cmov(event)"></div>
+<div id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
